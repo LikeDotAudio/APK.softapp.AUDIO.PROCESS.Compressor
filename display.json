@@ -1,0 +1,13 @@
+{
+  "id": "Compressor",
+  "name": "Compressor & Limiter",
+  "icon": "\ud83e\uddf1",
+  "group": "Pipeline",
+  "subGroup": "01 \u00b7 Event",
+  "kind": "web",
+  "class": "execution",
+  "description": "EVENT: COMPRESSOR & LIMITER \u2014 channel dynamics processor (oaCompressor), peak/RMS detection, knee shaping & brickwall limiter.",
+  "topic": "APK.audio/Gui/Display/Compressor",
+  "autostart": false,
+  "app": "APK:Softapps/AUDIO.Compressor/index.html"
+}
