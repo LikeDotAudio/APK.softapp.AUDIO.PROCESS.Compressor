@@ -9,5 +9,5 @@
   "description": "EVENT: COMPRESSOR & LIMITER \u2014 channel dynamics processor (oaCompressor), peak/RMS detection, knee shaping & brickwall limiter.",
   "topic": "APK.audio/Gui/Display/Compressor",
   "autostart": false,
-  "app": "APK:Softapps/AUDIO.Compressor/index.html"
+  "app": "APK:Softapps/AUDIO.PROCESS.Compressor/index.html"
 }
