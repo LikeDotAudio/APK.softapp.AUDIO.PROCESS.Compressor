@@ -4,11 +4,8 @@
   "icon": "🧱",
   "group": "Pipeline",
   "subGroup": "01 · Event",
-  "kind": "web",
-  "class": "execution",
-  "description": "EVENT: COMPRESSOR & LIMITER — PLACEHOLDER: no interface or engine in this repo yet, and its page says so. The compressor/limiter runs today inside AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/Compressor/oaCompressor.js).",
-  "autostart": false,
-  "app": "APK:Softapps/AUDIO/AUDIO.PROCESS.Compressor/index.html",
+  "route": "#/sampler",
+  "description": "EVENT: COMPRESSOR & LIMITER — a launcher entry for the desk window Sampler & Play (route #/sampler): the per-channel compressor/limiter runs in AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/Compressor/oaCompressor.js). This folder holds no engine and publishes nothing; opening the tile opens that window (launcher pointer, PLAN-3415.01 convention).",
   "entry": "index.html",
   "tech": "web"
 }
