@@ -4,7 +4,7 @@ Audited against the APK.audio multi-repo architecture standard: coupling, bounda
 ← [Audits](INDEX.md) · Improvements: [🛣Roadmap/IMPROVEMENTS.md](../%F0%9F%9B%A3Roadmap/IMPROVEMENTS.md)
 
 ## Bounded context
-A launcher pointer for *Compressor & Limiter*: `display.json` (with `route` `#/sampler`) and an `index.html` that says where the effect runs (no script). The working code lives in AUDIO.Sampler (`AUDIO.Sampler/libControl/Effects/Compressor/oaCompressor.js`). Everything was read.
+A launcher pointer for *Compressor & Limiter*: `display.json` (with `route` `#/compressor`) and an `index.html` that says where the effect runs (no script). The working code lives in AUDIO.Sampler (`AUDIO.Sampler/libControl/Effects/Compressor/oaCompressor.js`). Everything was read.
 
 **Sampled:** every tracked file (`index.html`, `display.json`, README, wiki), compared with the five sibling `AUDIO.PROCESS.*` placeholders.
 
@@ -12,7 +12,7 @@ A launcher pointer for *Compressor & Limiter*: `display.json` (with `route` `#/s
 | Talks to | How (topic / endpoint / file / import) | Relationship |
 |---|---|---|
 | WEB.OsApi project walker | reads `display.json` (`name`, `icon`, `group`, `subGroup`, `route`, `entry`) | Conformist to the launcher manifest |
-| OS Launch Pad / router | `route` `#/sampler` → `OS.launchApp` → `OS.routeFindApp` | Conformist (launcher-pointer convention) |
+| OS Launch Pad / router | `route` `#/compressor` → `OS.launchApp` → `OS.routeFindApp` | Conformist (launcher-pointer convention) |
 | AUDIO.Sampler | link by portal path `/APK:Softapps/AUDIO/AUDIO.Sampler/index.html`; prose path to the engine | none in code (pointer) |
 | WEB.Frontend-Assets | `/FrontEnd/shared/apk-palette.css`; serves the page (baked Softapps) | Customer–Supplier |
 
@@ -28,7 +28,6 @@ Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absen
 
 ## Findings
 1. **Good — no copies.** The engine exists once, in AUDIO.Sampler; this repo loads none of it and `index.html` has no `<script>`.
-2. **Good — honest pointer.** `display.json` `description` and `index.html` say this is a launcher entry and name where the effect runs; the tile opens that window (`route` `#/sampler`).
-3. **Open on the OS side:** the OS catalogue has no compressor-only `kind: 'dsp'` entry (plugin `comp`), so the tile opens the whole Sampler; handed off to APK:OS.
+2. **Good — honest pointer.** `display.json` `description` and `index.html` say this is a launcher entry and name where the effect runs; the tile opens that window (`route` `#/compressor`).
 
 Everything else from this audit was delivered — see [🌍Publishing/DELIVERY.md](../%F0%9F%8C%8DPublishing/DELIVERY.md) "Delivered from the 2026-10-30 audit".

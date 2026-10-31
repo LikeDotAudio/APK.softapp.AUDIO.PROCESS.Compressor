@@ -4,8 +4,8 @@
   "icon": "🧱",
   "group": "Pipeline",
   "subGroup": "01 · Event",
-  "route": "#/sampler",
-  "description": "EVENT: COMPRESSOR & LIMITER — a launcher entry for the desk window Sampler & Play (route #/sampler): the per-channel compressor/limiter runs in AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/Compressor/oaCompressor.js). This folder holds no engine and publishes nothing; opening the tile opens that window (launcher pointer, PLAN-3415.01 convention).",
+  "route": "#/compressor",
+  "description": "EVENT: COMPRESSOR & LIMITER — a launcher entry for the desk window Compressor & Limiter (route #/compressor): the per-channel compressor/limiter runs in AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/Compressor/oaCompressor.js). This folder holds no engine and publishes nothing; opening the tile opens that window (launcher pointer, PLAN-3415.01 convention).",
   "entry": "index.html",
   "tech": "web"
 }

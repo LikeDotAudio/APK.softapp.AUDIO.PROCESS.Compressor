@@ -18,7 +18,7 @@ This repository is a standalone git repo, registered as a submodule of the APK.a
 
 * `index.html` — the page a browser lands on when it opens this folder directly: a notice naming where the effect runs, and a link to the Sampler by its portal path. Palette from `/FrontEnd/shared/apk-palette.css`; no script, no network, no MQTT.
 * `display.json` — how the tile files itself in the menu (`id` `Compressor`, group `Pipeline`,
-  subGroup `01 · Event`) and where it points: `\"route\": \"#/sampler\"`.
+  subGroup `01 · Event`) and where it points: `\"route\": \"#/compressor\"`.
 * `Documentation/` — these notes.
 
 There is nothing to build, no config file, no port and no test suite in this repo.
@@ -28,7 +28,7 @@ There is nothing to build, no config file, no port and no test suite in this rep
 ## 🚀 Usage & Integration
 * **Web Portal Entry**: `/repo/PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.Compressor/index.html` — the URL the OsApi's
   project walker gives it in `OS/system/project-apps.json`, under the name *Compressor & Limiter*.
-* **Run it**: click the tile on the Launch Pad — it opens Sampler & Play (`#/sampler`), not this page. Opening `index.html` directly shows the pointer notice.
+* **Run it**: click the tile on the Launch Pad — it opens Compressor & Limiter (`#/compressor`), not this page. Opening `index.html` directly shows the pointer notice.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.AUDIO.PROCESS.Compressor.git`
 
 ## 📦 Where the code is
@@ -61,7 +61,7 @@ What this repo actually does, and where:
    registration: `WEB.OsApi/SRC/` (the project walker) (`walk_project()` → `place_app()`) finds `index.html`,
    takes `name`, `icon` and `description` from the manifest, and files the stage from `subGroup`.
    No code in the OS changes to add or remove this app.
-3. **A pointer opens what it points at.** The tile's `route` (`#/sampler`) sends the Launch Pad to the window that owns the
+3. **A pointer opens what it points at.** The tile's `route` (`#/compressor`) sends the Launch Pad to the window that owns the
    effect (`OS/Window Manager/launch-app`); the page only says so, and claims nothing on the bus — no topic, no port (`index.html`).
 4. **The back end measures once; a panel reads a frame.** The component this stub points at is a plugin under the Sampler's plugin contract: the DSP writes its meters into one `Float32Array` allocated at startup, and a front panel reads slots out of it and never names an audio node. Where: `AUDIO.Sampler/libControl/Effects/PluginHost/oaPlugin.js` (the frame) and `useOaPlugin.js` (the four hooks a panel is allowed). This is a property of the Sampler's code, not of anything in this repo.
 

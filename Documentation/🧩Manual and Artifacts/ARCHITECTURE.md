@@ -5,7 +5,7 @@ How to use this entry, and how it works inside.
 ## Using it
 
 * **Open it**: the application menu lists it as *Compressor & Limiter* (built from `display.json` by the
-  OsApi's project walker). Clicking the tile opens the desk window that owns the effect (`#/sampler`,
+  OsApi's project walker). Clicking the tile opens the desk window that owns the effect (`#/compressor`,
   below), not this folder's page.
 * **The page** ([published](https://apk.audio/APK%3ASoftapps/AUDIO/AUDIO.PROCESS.Compressor/index.html)) is what a browser shows when it
   opens the folder directly: a notice naming where the effect runs and a link to the Sampler
@@ -20,7 +20,7 @@ How to use this entry, and how it works inside.
 | File | What it is | Read by |
 |---|---|---|
 | `index.html` | Static HTML: header, a pointer notice, a link to the Sampler. No `<script>`. Palette: `<link href="/FrontEnd/shared/apk-palette.css">` (WEB.Frontend-Assets); the page keeps only layout CSS and reads tier-2 tokens | the browser |
-| `display.json` | `id` `Compressor`, `name`, `icon`, `group` `Pipeline`, `subGroup` `01 · Event`, `route` `#/sampler`, `description`, `entry` `index.html`, `tech` `web` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker) |
+| `display.json` | `id` `Compressor`, `name`, `icon`, `group` `Pipeline`, `subGroup` `01 · Event`, `route` `#/compressor`, `description`, `entry` `index.html`, `tech` `web` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker) |
 | `Documentation/` | This wiki | — |
 
 `place_app()` reads `name`, `icon`, `description`, `stage` (falling back to the leading digits of
@@ -40,7 +40,7 @@ result to `PODS/POD.THIN/OS/system/project-apps.json`. Nothing here publishes or
 
 The shell has no desktop entry for this engine: `build-app-database.js` lists Chorus, BussCompressor, Equalizer, Drive, Gate, VarcRemote and TapeDelay as `kind: 'dsp'`, not the channel compressor. It runs inside the Sampler's own page and in `dist/fx.js` wherever that bundle is loaded.
 
-**The tile opens it.** `display.json` says `"route": "#/sampler"`; `OS.launchApp` resolves it through `OS.routeFindApp` and opens the desk window **Sampler & Play** (OS catalogue entry `{ id: 'Sampler', kind: 'web' }`), where this effect is the compressor on every channel strip. The OS catalogue has no single-effect entry for the `comp` plugin yet (handed off to APK:OS); when it has one, this `route` becomes `#/compressor`.
+**The tile opens it.** `display.json` says `"route": "#/compressor"`; `OS.launchApp` resolves it through `OS.routeFindApp` and opens the desk window **Compressor & Limiter** (OS catalogue entry `{ id: 'Compressor', kind: 'dsp', plugin: 'comp' }` in `OS/Launch Pad/app-database/build-app-database.js`), which draws the Sampler's own faceplate on the Mixer's sound page (`OS/Mixer/index.html?fx=comp`, loading `AUDIO.Sampler/dist/fx.js` + `dist/gui.js`).
 
 ## History that explains the shape
 

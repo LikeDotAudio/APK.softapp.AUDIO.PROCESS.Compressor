@@ -13,7 +13,7 @@ says which of them this repository keeps, where, and where it does not.
    registration; no OS code changes to add or remove the entry. — `walk_project()` / `place_app()`
    in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker).
 3. **A pointer claims nothing.** No script, no bus client, no port, no config — so it cannot
-   break the bus or the desktop; the tile opens the owner's window (`route` `#/sampler`). — `index.html`, `display.json`.
+   break the bus or the desktop; the tile opens the owner's window (`route` `#/compressor`). — `index.html`, `display.json`.
 4. **Colours are tokens** (law 6). Tier-2 tokens only, from the one shared sheet. — `index.html`.
 
 ## Kept by design
