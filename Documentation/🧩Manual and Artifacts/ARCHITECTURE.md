@@ -19,8 +19,9 @@ How to use this entry, and how it works inside.
 
 | File | What it is | Read by |
 |---|---|---|
-| `index.html` | Static HTML: header, a pointer notice, a link to the Sampler. No `<script>`. Palette: `<link href="/FrontEnd/shared/apk-palette.css">` (WEB.Frontend-Assets); the page keeps only layout CSS and reads tier-2 tokens | the browser |
-| `display.json` | `id` `Compressor`, `name`, `icon`, `group` `Pipeline`, `subGroup` `01 · Event`, `route` `#/compressor`, `description`, `entry` `index.html`, `tech` `web` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker) |
+| `index.html` | Static HTML: header, a pointer notice, a link to the Sampler. Loads `vendor/apk-contracts` and `vendor/apk-softapp`, then calls `APKSoftapp.describe()` for the `?` help. Palette: `<link href="/FrontEnd/shared/apk-palette.css">` (WEB.Frontend-Assets); the page keeps only layout CSS and reads tier-2 tokens | the browser |
+| `display.json` | `id` `Compressor`, `name`, `icon`, `group` `Pipeline`, `subGroup` `01 · Event`, `route` `#/compressor`, `description`, `entry` `index.html`, `tech` `web` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py` |
+| `vendor/apk-contracts/`, `vendor/apk-softapp/` | Generated copies of the shared web client | `index.html` |
 | `Documentation/` | This wiki | — |
 
 `place_app()` reads `name`, `icon`, `description`, `stage` (falling back to the leading digits of
@@ -40,7 +41,7 @@ result to `PODS/POD.THIN/OS/system/project-apps.json`. Nothing here publishes or
 
 The shell has no desktop entry for this engine: `build-app-database.js` lists Chorus, BussCompressor, Equalizer, Drive, Gate, VarcRemote and TapeDelay as `kind: 'dsp'`, not the channel compressor. It runs inside the Sampler's own page and in `dist/fx.js` wherever that bundle is loaded.
 
-**The tile opens it.** `display.json` says `"route": "#/compressor"`; `OS.launchApp` resolves it through `OS.routeFindApp` and opens the desk window **Compressor & Limiter** (OS catalogue entry `{ id: 'Compressor', kind: 'dsp', plugin: 'comp' }` in `OS/Launch Pad/app-database/build-app-database.js`), which draws the Sampler's own faceplate on the Mixer's sound page (`OS/Mixer/index.html?fx=comp`, loading `AUDIO.Sampler/dist/fx.js` + `dist/gui.js`).
+**The tile opens it.** `display.json` says `"route": "#/compressor"`; `OS.launchApp` resolves it through `OS.routeFindApp` and opens the desk window **Compressor & Limiter** (named by `OS/Compressor & Limiter/display.json`; `OS/Launch Pad/app-database/build-app-database.js` holds a fallback entry `{ id: 'Compressor', kind: 'dsp', plugin: 'comp' }` that the display replaces), which draws the Sampler's own faceplate on the Mixer's sound page (`OS/Mixer/index.html?fx=comp`, loading `AUDIO.Sampler/dist/fx.js` + `dist/gui.js`).
 
 ## History that explains the shape
 

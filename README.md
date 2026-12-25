@@ -3,6 +3,8 @@
 > 🎵 **Compressor & Limiter** — Dynamics — the FET limiting amplifier on every channel. This repo is a **launcher pointer**: its tile in the
 > APK.audio menu opens the desk window that owns the effect (`display.json` `route`). The working code lives once, in `AUDIO.Sampler`.
 
+**Documents**: [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
+
 ---
 
 ## 🧩 Architectural Role
@@ -14,9 +16,9 @@
 
 ## ⚙️ Repository Overview
 This repository is a standalone git repo, registered as a submodule of the APK.audio monorepo at
-`PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.Compressor`. It holds three things:
+`PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.Compressor`. It holds these things:
 
-* `index.html` — the page a browser lands on when it opens this folder directly: a notice naming where the effect runs, and a link to the Sampler by its portal path. Palette from `/FrontEnd/shared/apk-palette.css`; no script, no network, no MQTT.
+* `index.html` — the page a browser lands on when it opens this folder directly: a notice naming where the effect runs, and a link to the Sampler by its portal path. Palette from `/FrontEnd/shared/apk-palette.css`. Its only scripts are the shared help client (`vendor/`); no MQTT.
 * `display.json` — how the tile files itself in the menu (`id` `Compressor`, group `Pipeline`,
   subGroup `01 · Event`) and where it points: `\"route\": \"#/compressor\"`.
 * `Documentation/` — these notes.
